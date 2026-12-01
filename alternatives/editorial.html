@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Páginas de servicio por ciudad, generadas y validadas — Arkaitz Molinuevo</title>
+<meta name="description" content="Páginas de servicio por ciudad con texto único, datos locales verificados y validador propio. Piloto de 30 páginas en una semana, 600 €.">
+<link rel="canonical" href="https://arkaitz97.github.io/paginas-servicio/">
+<meta property="og:title" content="Páginas de servicio por ciudad, generadas y validadas">
+<meta property="og:description" content="Una página por servicio y por ciudad, con texto distinto en cada una. Piloto de 30 páginas, 600 €.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://arkaitz97.github.io/paginas-servicio/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Service",
+ "name":"Páginas de servicio y ciudad generadas desde datos",
+ "serviceType":"Creación de páginas locales SEO para negocios con varias sedes o varios servicios",
+ "provider":{"@type":"Person","name":"Arkaitz Molinuevo","url":"https://arkaitzmolinuevo.com","jobTitle":"Ingeniero de software"},
+ "areaServed":{"@type":"Country","name":"España"},
+ "offers":[{"@type":"Offer","name":"Piloto 30 páginas","price":"600","priceCurrency":"EUR","description":"30 páginas de servicio × ciudad, entrega en una semana"},
+           {"@type":"Offer","name":"Proyecto completo","price":"1800","priceCurrency":"EUR","description":"Entre 100 y 400 páginas, mismo proceso"},
+           {"@type":"Offer","name":"Mantenimiento","price":"290","priceCurrency":"EUR","description":"20–40 páginas nuevas al mes"}]}
+</script>
+<style>
+:root{
+  --paper:#faf8f5;
+  --ink:#141210;
+  --muted:#57504b;
+  --rule:#ded7cc;
+  --accent:#7a1f1f;
+  --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:17.5px;
+  line-height:1.65;
+  font-weight:400;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+::selection{background:#efe4d8;color:var(--ink)}
+a{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:#b9ac9c}
+a:hover{text-decoration-color:var(--accent);color:var(--accent)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:1px}
+
+.page{
+  max-width:1040px;
+  margin:0 auto;
+  padding:clamp(26px,4.5vw,64px) clamp(20px,4.5vw,56px) clamp(40px,6vw,80px);
+}
+
+/* ---------- letterhead ---------- */
+.masthead{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:6px 24px;
+  padding-bottom:12px;
+  border-bottom:1px solid var(--ink);
+  box-shadow:0 3px 0 -2px var(--paper),0 4px 0 -2px var(--ink);
+  font-size:11px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+.masthead .who{color:var(--ink)}
+
+/* ---------- hero ---------- */
+.hero{padding:clamp(44px,8vw,96px) 0 clamp(36px,5vw,56px)}
+.kicker{
+  font-size:11.5px;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--accent);
+  margin:0 0 clamp(20px,3vw,32px);
+}
+h1{
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:clamp(40px,7.4vw,84px);
+  line-height:1.0;
+  letter-spacing:-.022em;
+  margin:0 0 clamp(24px,3vw,34px);
+  max-width:17ch;
+}
+h1 em{font-style:italic;color:var(--accent)}
+.hero .lead{
+  font-size:clamp(17px,1.5vw,19px);
+  line-height:1.62;
+  color:#2b2622;
+  max-width:60ch;
+  margin:0;
+}
+.hero-link{margin:clamp(28px,3.5vw,40px) 0 0;font-size:15px}
+.hero-link a{
+  font-weight:500;
+  letter-spacing:.01em;
+  text-decoration-color:var(--accent);
+  text-decoration-thickness:1px;
+  padding-bottom:2px;
+}
+.hero-link .arrow{color:var(--accent)}
+
+/* ---------- section grid: ruled margin column ---------- */
+section{
+  display:grid;
+  grid-template-columns:150px minmax(0,1fr);
+  gap:clamp(16px,3vw,44px);
+  border-top:1px solid var(--rule);
+  padding-top:clamp(26px,3.4vw,40px);
+  margin-top:clamp(34px,4.5vw,52px);
+}
+.margin .num{
+  display:block;
+  font-family:var(--sans);
+  font-size:12px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--accent);
+  font-variant-numeric:oldstyle-nums;
+}
+.margin .note{
+  margin:10px 0 0;
+  font-family:var(--serif);
+  font-style:italic;
+  font-size:15px;
+  line-height:1.4;
+  color:var(--muted);
+  max-width:19ch;
+}
+h2{
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:clamp(29px,3.6vw,41px);
+  line-height:1.1;
+  letter-spacing:-.015em;
+  margin:0 0 clamp(18px,2.2vw,26px);
+}
+h3{
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:21px;
+  line-height:1.25;
+  letter-spacing:-.005em;
+  margin:0 0 6px;
+}
+.body p, .body ul, .body ol, .body dl{max-width:66ch}
+p{margin:0 0 1.05em}
+p:last-child{margin-bottom:0}
+strong{font-weight:500}
+code{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:.86em;
+  letter-spacing:-.01em;
+  background:#f1ece4;
+  padding:.1em .35em;
+  border-radius:2px;
+}
+
+/* ---------- deliverables ---------- */
+ul.items{list-style:none;margin:0;padding:0}
+ul.items li{
+  padding:14px 0;
+  border-bottom:1px solid var(--rule);
+  margin:0;
+}
+ul.items li:first-child{padding-top:0}
+ul.items li:last-child{border-bottom:0;padding-bottom:0}
+ul.items .term{display:block;font-weight:500;letter-spacing:-.005em}
+ul.items .desc{color:var(--muted)}
+
+/* ---------- fee schedule ---------- */
+ul.fees{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+ul.fees li{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:baseline;
+  gap:4px 28px;
+  padding:18px 0;
+  border-bottom:1px solid var(--rule);
+  margin:0;
+}
+.fee-name{font-weight:500}
+.fee-desc{display:block;color:var(--muted);font-size:15.5px;line-height:1.45}
+.fee-price{
+  font-family:var(--serif);
+  font-size:clamp(26px,3vw,32px);
+  line-height:1;
+  letter-spacing:-.01em;
+  font-variant-numeric:oldstyle-nums;
+  white-space:nowrap;
+  text-align:right;
+}
+.fineprint{
+  margin-top:18px;
+  font-size:14.5px;
+  line-height:1.55;
+  color:var(--muted);
+  max-width:52ch;
+}
+
+/* ---------- demos index ---------- */
+ol.demos{list-style:none;margin:0;padding:0;counter-reset:d}
+ol.demos li{
+  display:grid;
+  grid-template-columns:2.6rem minmax(0,1fr);
+  gap:0 12px;
+  padding:16px 0;
+  border-bottom:1px solid var(--rule);
+  margin:0;
+}
+ol.demos li:first-child{padding-top:0}
+ol.demos li::before{
+  counter-increment:d;
+  content:counter(d,decimal-leading-zero);
+  font-family:var(--serif);
+  font-size:16px;
+  color:var(--accent);
+  font-variant-numeric:oldstyle-nums;
+  line-height:1.5;
+}
+ol.demos a{font-weight:500}
+ol.demos .desc{display:block;color:var(--muted);font-size:15.5px;line-height:1.5}
+
+/* ---------- process ---------- */
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.steps li{
+  position:relative;
+  padding:0 0 18px 46px;
+  margin:0;
+  counter-increment:s;
+}
+ol.steps li:last-child{padding-bottom:0}
+ol.steps li::before{
+  content:counter(s);
+  position:absolute;
+  left:0;
+  top:-2px;
+  font-family:var(--serif);
+  font-size:22px;
+  line-height:1.2;
+  color:var(--accent);
+  font-variant-numeric:oldstyle-nums;
+}
+ol.steps .term{display:block;font-weight:500;margin-bottom:2px}
+ol.steps .desc{color:var(--muted)}
+
+/* ---------- fit / no fit spread ---------- */
+.spread{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:0 clamp(24px,4vw,56px);
+  max-width:66ch;
+}
+.spread > div:first-child{padding-right:clamp(20px,3vw,44px);border-right:1px solid var(--rule)}
+.spread h3{
+  font-family:var(--sans);
+  font-size:11px;
+  font-weight:500;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--accent);
+  margin:0 0 14px;
+}
+.spread > div:last-child h3{color:var(--muted)}
+.spread ul{list-style:none;margin:0;padding:0}
+.spread li{
+  font-size:16px;
+  line-height:1.5;
+  padding:0 0 12px 16px;
+  margin:0;
+  position:relative;
+  color:#2b2622;
+}
+.spread li::before{
+  content:"—";
+  position:absolute;
+  left:0;
+  color:#b3a695;
+}
+.spread .neg li{color:var(--muted)}
+
+/* ---------- faq ---------- */
+.faq div.q{padding:0 0 20px;border-bottom:1px solid var(--rule);margin:0 0 20px}
+.faq div.q:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.faq p{margin:0;color:var(--muted);font-size:16.5px}
+
+/* ---------- sign-off ---------- */
+.signoff{
+  border-top:1px solid var(--ink);
+  margin-top:clamp(44px,5.5vw,68px);
+  padding-top:clamp(26px,3vw,36px);
+}
+.signoff .name{
+  font-family:var(--serif);
+  font-style:italic;
+  font-size:clamp(26px,3vw,32px);
+  line-height:1.1;
+  margin:0 0 4px;
+}
+.signoff .role{
+  font-size:13px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin:0 0 16px;
+}
+.signoff .cta{
+  font-size:16px;
+  margin:0;
+}
+.signoff .cta a{text-decoration-color:var(--accent);font-weight:500}
+
+/* ---------- footer ---------- */
+footer{
+  border-top:1px solid var(--rule);
+  margin-top:clamp(34px,4.5vw,52px);
+  padding-top:18px;
+  font-size:13.5px;
+  line-height:1.6;
+  color:var(--muted);
+  max-width:72ch;
+}
+footer p{margin:0 0 6px}
+footer a{color:var(--muted);text-decoration-color:#bfb2a2}
+footer a:hover{color:var(--accent)}
+
+@media (max-width:720px){
+  body{font-size:17px}
+  section{grid-template-columns:1fr;gap:10px}
+  .margin{display:flex;align-items:baseline;gap:12px}
+  .margin .num{margin:0}
+  .margin .note{display:none}
+  .spread{grid-template-columns:1fr;gap:24px}
+  .spread > div:first-child{padding-right:0;border-right:0;padding-bottom:22px;border-bottom:1px solid var(--rule)}
+  ul.fees li{grid-template-columns:1fr auto;gap:2px 16px}
+  h1{max-width:20ch}
+}
+@media (max-width:400px){
+  ol.demos li{grid-template-columns:2rem minmax(0,1fr)}
+  ol.steps li{padding-left:34px}
+  .fee-price{font-size:24px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="masthead">
+    <span class="who">Arkaitz Molinuevo</span>
+    <span>Ingeniería de software · Vitoria-Gasteiz</span>
+  </header>
+
+  <div class="hero">
+    <p class="kicker">Servicio · Páginas de servicio por ciudad · España, en remoto</p>
+    <h1>Una página por servicio. Una por ciudad. <em>Ninguna copiada.</em></h1>
+    <p class="lead">Tienes cinco servicios y tres sedes, y una sola página que lo cuenta todo. Construyo las que faltan —una por servicio y por ciudad— con texto distinto en cada una, datos reales de la zona y un validador que falla si algo se rompe.</p>
+    <p class="hero-link"><a href="https://arkaitzmolinuevo.com">Hablar del caso <span class="arrow" aria-hidden="true">→</span></a></p>
+  </div>
+
+  <section aria-labelledby="s1">
+    <div class="margin">
+      <span class="num">01</span>
+      <p class="note">Seis piezas. Ninguna de relleno.</p>
+    </div>
+    <div class="body">
+      <h2 id="s1">Qué recibes</h2>
+      <ul class="items">
+        <li><span class="term">Una página por combinación</span><span class="desc">De servicio y municipio, con URL propia y título propio.</span></li>
+        <li><span class="term">Texto único por página</span><span class="desc">Introducción, qué incluye y tres preguntas frecuentes escritas para ese servicio, no copiadas.</span></li>
+        <li><span class="term">Tres datos locales verificados</span><span class="desc">Un monumento, un barrio, una referencia de la comarca. Nada de estadísticas inventadas.</span></li>
+        <li><span class="term">Datos estructurados y canónica</span><span class="desc"><code>LocalBusiness</code> o <code>Service</code>, con la canónica correcta en cada página.</span></li>
+        <li><span class="term">Enlazado interno</span><span class="desc">Entre todas las páginas generadas, más el índice que las agrupa.</span></li>
+        <li><span class="term">Validador automático</span><span class="desc">Comprueba canónicas, schema, longitud de descripciones, enlaces internos y que cada página tenga sus tres datos. Si algo se rompe, lo dice.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="s2">
+    <div class="margin">
+      <span class="num">02</span>
+      <p class="note">Cero errores en el validador o no hay entrega.</p>
+    </div>
+    <div class="body">
+      <h2 id="s2">Precio</h2>
+      <ul class="fees">
+        <li>
+          <span><span class="fee-name">Piloto</span><span class="fee-desc">30 páginas, una semana</span></span>
+          <span class="fee-price">600 €</span>
+        </li>
+        <li>
+          <span><span class="fee-name">Proyecto</span><span class="fee-desc">De 100 a 400 páginas, mismo proceso</span></span>
+          <span class="fee-price">1.800 €</span>
+        </li>
+        <li>
+          <span><span class="fee-name">Mantenimiento</span><span class="fee-desc">De 20 a 40 páginas nuevas al mes</span></span>
+          <span class="fee-price">290 €/mes</span>
+        </li>
+      </ul>
+      <p class="fineprint">Pago del 50 % al inicio y del 50 % a la entrega.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="s3">
+    <div class="margin">
+      <span class="num">03</span>
+      <p class="note">Demos propias, contenido ficticio.</p>
+    </div>
+    <div class="body">
+      <h2 id="s3">Tres ejemplos funcionando</h2>
+      <p>Los tres salen del mismo motor, con un fichero de datos distinto por sector. Cada uno tiene 30 páginas generadas y validadas con cero errores.</p>
+      <ol class="demos">
+        <li><span><a href="https://arkaitz97.github.io/seo-page-demo-servicios/">Servicios locales</a><span class="desc">5 servicios × 6 ciudades: aerotermia, placas solares, reformas, cerrajería y aire acondicionado.</span></span></li>
+        <li><span><a href="https://arkaitz97.github.io/seo-page-demo-muebles/">Tienda de muebles</a><span class="desc">5 categorías × 6 ciudades: mesas de madera maciza, sillas, sofás modulares, lámparas y aparadores.</span></span></li>
+        <li><span><a href="https://arkaitz97.github.io/seo-page-demo/">Clínicas</a><span class="desc">30 ciudades con las mismas secciones: implantes, ortodoncia y urgencias.</span></span></li>
+      </ol>
+      <p class="fineprint">Los tres son demos con contenido ficticio y están marcados <code>noindex</code>: sirven para ver el formato y la calidad del texto, no para posicionar.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="s4">
+    <div class="margin">
+      <span class="num">04</span>
+      <p class="note">De un fichero de datos a la entrega.</p>
+    </div>
+    <div class="body">
+      <h2 id="s4">Cómo funciona</h2>
+      <ol class="steps">
+        <li><span class="term">Datos, una sola vez</span><span class="desc">Sacamos de tu web los servicios, las sedes y los datos de cada municipio. Un fichero.</span></li>
+        <li><span class="term">Generación</span><span class="desc">El motor escribe las páginas a partir de ese fichero. Cambiar un precio o añadir una sede es editar una línea.</span></li>
+        <li><span class="term">Validación</span><span class="desc">El validador revisa las 30 páginas. Cero errores o no se entrega.</span></li>
+        <li><span class="term">Revisión y entrega</span><span class="desc">Tú lees, corriges lo que suene raro, y las páginas se publican en tu web.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section aria-labelledby="s5">
+    <div class="margin">
+      <span class="num">05</span>
+      <p class="note">Si no encajas, te lo digo antes de cobrar.</p>
+    </div>
+    <div class="body">
+      <h2 id="s5">Para quién es</h2>
+      <div class="spread">
+        <div>
+          <h3>Encaja</h3>
+          <ul>
+            <li>Negocios con varias sedes o varios servicios: clínicas, gestorías, veterinarias, talleres, cerrajerías, instaladores, tiendas con catálogo.</li>
+            <li>Quien ya tiene web y catálogo y le falta la capa de páginas locales.</li>
+            <li>Quien quiere contenido distinto por página en vez de una plantilla repetida.</li>
+          </ul>
+        </div>
+        <div class="neg">
+          <h3>No encaja</h3>
+          <ul>
+            <li>Quien busca «posicionar en Google» en un mes. Esto construye la estructura; el tráfico llega después.</li>
+            <li>Quien no tiene web ni contenido propio del que partir.</li>
+            <li>Quien quiere 500 páginas de texto automático sin revisar. No lo hago.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="s6">
+    <div class="margin">
+      <span class="num">06</span>
+      <p class="note">Las cinco que siempre salen.</p>
+    </div>
+    <div class="body faq">
+      <h2 id="s6">Preguntas frecuentes</h2>
+      <div class="q">
+        <h3>¿No es contenido duplicado?</h3>
+        <p>No, si está hecho así: introducción distinta, preguntas distintas y datos propios de cada municipio. Lo que Google penaliza es la misma página con el nombre de la ciudad cambiado, y eso es justo lo que el proceso evita.</p>
+      </div>
+      <div class="q">
+        <h3>¿Cuánto tarda?</h3>
+        <p>El piloto de 30 páginas, una semana desde que tengo los datos. El proyecto completo, dos a tres semanas.</p>
+      </div>
+      <div class="q">
+        <h3>¿Quién escribe el texto?</h3>
+        <p>Lo genero yo con el motor y lo revisas tú. No publico nada que no hayas leído. Los datos locales se verifican antes de escribirlos.</p>
+      </div>
+      <div class="q">
+        <h3>¿Puedo cambiar el contenido después?</h3>
+        <p>Sí. Las páginas se regeneran editando el fichero de datos: cambias un precio, añades una sede o corriges un texto y se vuelven a generar las 30.</p>
+      </div>
+      <div class="q">
+        <h3>¿Y el alojamiento?</h3>
+        <p>Se entregan como HTML estático, que puedes subir a tu hosting actual o mantener en un repositorio. No hace falta contratar nada nuevo.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="signoff">
+    <p class="name">Arkaitz Molinuevo</p>
+    <p class="role">Ingeniero de software · Vitoria-Gasteiz</p>
+    <p class="cta"><a href="https://arkaitzmolinuevo.com">Escríbeme y te digo si encaja <span aria-hidden="true">→</span></a></p>
+  </div>
+
+  <footer>
+    <p><a href="https://arkaitzmolinuevo.com">arkaitzmolinuevo.com</a></p>
+    <p>Servicio nuevo: los ejemplos de arriba son demos propias y todavía no hay clientes publicados.</p>
+  </footer>
+
+</div>
+</body>
+</html>
